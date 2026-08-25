@@ -1,138 +1,54 @@
-<h1 align="center"> Easy cost </h1>
+# easy-cost
 
-<p align="center">🔍 Navegação dentro do Readme. </p>
+![Node.js](https://img.shields.io/badge/Node.js-14+-339933?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Nunjucks](https://img.shields.io/badge/Nunjucks-3-1C4954?logo=mozilla&logoColor=white)
 
-<div align="center">
+Easy Cost is a server-rendered product cost management web app (2020): user
+accounts with session auth, and product CRUD backed by PostgreSQL.
 
-  [![](https://img.shields.io/badge/-Sobre-5276f2)](#sobre-o-projeto)
-  [![](https://img.shields.io/badge/-Tecnologias-5276f2)](#techs)
-  [![](https://img.shields.io/badge/-Começando-5276f2)](#rodar-projeto)
-  [![](https://img.shields.io/badge/-Contribuir-5276f2)](#contribuir)
-  [![](https://img.shields.io/badge/-Social-5276f2)](#rede-social)
-  [![](https://img.shields.io/badge/-Licença-5276f2)](#license)
+## Features
 
+- User registration, login and session management (`express-session` + `connect-pg-simple`)
+- Product CRUD with validation
+- Server-rendered views with Nunjucks layouts and partials
+- Method override for REST-style forms
 
-</div>
+## Tech stack
 
-</br></br>
+| Layer | Tools |
+|---|---|
+| Runtime | Node.js, Express 4 |
+| Templates | Nunjucks |
+| Database | PostgreSQL (`pg`), schema in `database.sql` |
+| Auth | bcryptjs password hashing, cookie sessions stored in Postgres |
 
-<div align="left">
-  <h1 id="sobre-o-projeto"> ✅ Sobre o projeto </h1>
-  <p>
-    O projeto foi feito com o intuito de  microempresários poderem se organizar com as matérias primas( arroz, feijão etc..) que tem em seu estabelecimentos podendo deletar, editar ou criar algum a qualquer momento. 
-  </p>
-</div>
+## How to run
 
-</br>
+```bash
+# requirements: Node.js 14-16 era runtime (see legacy note) and a PostgreSQL database
+npm install
 
-___
+# create the schema from database.sql in your database, then configure:
+cp .env.example .env      # fill USER, PASSWORD, HOST, PORT, DATABASE
 
-<div align="left"> 
-  <h1 id="techs">🚀 Tecnologias Utilizadas </h1> 
-  <p>
-    Utilizei o VsCode para fazer os códigos em NodeJS, JS, html e css. 
-    </br>
-    O Insominia é para testar a api feita.
-  </p>
-  <div>
-    <p>
-      ➡
-      <a href="https://nodejs.org/en/"> NodeJS</a>
-    </p>
-    <p>
-      ➡
-      <a href="https://www.postgresql.org"> PostgresSQL</a>
-    </p>
-    <p>
-      ➡
-      <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript"> Javascript </a>
-    </p>
-    <p>
-      ➡
-      <a href="https://insomnia.rest"> Insominia</a>
-    </p>
-    <p>
-      ➡
-      <a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML"> HTML</a>
-    </p>
-    <p>
-      ➡
-      <a href="https://developer.mozilla.org/pt-BR/docs/Web/CSS"> CSS</a>
-    </p>
-    <p>
-      ➡
-      <a href="https://code.visualstudio.com"> VsCode</a>
-    </p>
-  </div>
-</div> 
+npm start                 # http://localhost:5000 (browser-sync proxy included)
+```
 
-</br>
+## Legacy note
 
-___
+Study project from 2020 with era-pinned dependencies (Express 4, Nunjucks 3,
+pg 8). Expect friction on current Node versions without upgrades. Estimated
+modernization effort if picked up later: small (half-day), bumping
+dependencies and moving config to environment-based setup. No fixes are
+planned as part of this cleanup phase.
 
-<div align="left">
-  <h1 id="rodar-projeto">💻 Como rodar o projeto na sua máquina da forma que rodei na minha</h1>
-  <p>➡ Instalar o NodeJS na sua máquina. <p>
+## License
 
-  <p>➡ Vá no cmd dele(no Vscode o nome é "terminal") ou abra o cmd da sua máquina, digite e execute: </p>
-  <p> 
+[MIT](LICENSE)
 
-    git clone https://github.com/Tiaguin061/easy-cost
-  </p>
-  <p>➡ Entre na pasta do projeto(a que acabou de clonar), digite e execute: </p>
-  <p>
+## Author
 
-    npm install
-  </p>
-  <p>➡ Para ver os comandos disponíveis e dependências instaladas, vá no arquivo package.json. </p>
-  
-  </br>
-
-  <p>➡ Crie um arquivo .env e sega o formato do .env.example para poder rodar o banco de dados que está no arquivo database.sql.
-
-  <p> Por fim, para iniciar o servidor, vá em seu editor de código e vá no cmd dele(no Vscode o nome é "terminal") ou abra o cmd da sua máquina, digite e execute: </p>
-  <p>
-
-    npm run start
-  </p>
-  <p>❤ Pronto, seu projeto está certinho para funcionar.</p>
-  <p> Algum erro? Contate-me. </p>
-</div>
-
-</br>
-
-___
-
-<div align="left">
-  <h1 id="contribuir">🔗 Como contribuir com o projeto</h1>
-  <div>
-    <p> 1° - Faça um Fork do repositório; </p>
-    <p> 2° - Clone o repositório; </p>
-    <p> 3° - Crie uma branch com a sua feature; </p>
-    <p> 4° - Faça um commit bem descritivo com suas mudanças; </p>
-    <p> 5° - Dê 'Push' a sua branch; </p>
-    <p> 6° - Ir em Pull Requests do projeto original e criar uma pull request com o seu commit; </p>
-    <p>
-     ➡ Caso tenha dúvidas sobre como criar um pull request, 
-      <a 
-        href="https://docs.github.com/pt/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request"> clique neste link.
-      </a>  
-    </p>
-  </div>
-</div>
-
-</br>
-
-___
-
-<div align="left">
-  <h1 id="rede-social">📱 Minhas redes sociais</h1>
-  <p> Eu me chamo Tiago Gonçalves, abaixo deixo os links das minhas principais redes na qual participo.
-  </p>
-
-  [![](https://img.shields.io/badge/-Github-434140)](https://github.com/Tiaguin061)
-  [![](https://img.shields.io/badge/-Linkedin-3DC3C9)](https://www.linkedin.com/in/tiagogoncalves200428/)
-  [![](https://img.shields.io/badge/-Instagram-EA3C7A)](https://www.instagram.com/tiaguinho_gon1/?hl=pt-br)
-  [![](https://img.shields.io/badge/-Discord-5276f2)](https://discord.com/users/586186122611130368)
-
-</div>
+Built by [Tiago Gonçalves de Castro](https://github.com/tiagogcastro)
+· [LinkedIn](https://www.linkedin.com/in/tiagogcastro)
